@@ -4,7 +4,7 @@
 #set text(size: 25pt)
 
 #import "@preview/cetz:0.5.3": canvas, draw
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
 
 #slide[
   = CeTZ integration using `interface`
@@ -24,8 +24,8 @@
 #slide[
   = Fletcher integration
 
-  #let diagram = interface(diagram, hider: fletcher.hide)
-  #let f-uncover = uncover.with(hider: fletcher.hide)
+  #let diagram = interface(diagram, hider: draw.hide, inner: "array")
+  #let f-uncover = uncover.with(hider: draw.hide, mode: "array")
   #diagram(
     node((0, 0), [First Node], name: <1>),
     pause,

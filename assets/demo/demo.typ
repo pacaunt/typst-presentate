@@ -1,6 +1,6 @@
 #import "@local/presentate:0.3.2": *
-#import "@preview/codly:1.3.0": codly, codly-init
-#import "@preview/calloutly:1.2.0" as cly
+#import "@preview/codly:2.0.0": codly, codly-init
+#import "@preview/calloutly:1.2.1" as cly
 #import themes.progressive-outline: *
 
 #let important = bridge(mode: "content", cly.important)
@@ -119,7 +119,7 @@
   ``` 
   #set align(center + horizon) 
 
-  #import "@preview/cetz:0.5.2": canvas, draw 
+  #import "@preview/cetz:0.5.3": canvas, draw 
   #let canvas = interface(canvas, inner: "array", hider: draw.hide.with(bounds: true))
   #canvas({
     let uncover = uncover.with(mode: "array", hider: draw.hide.with(bounds: true))

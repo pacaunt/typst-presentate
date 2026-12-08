@@ -48,7 +48,7 @@
 
 #slide[
   = Example 2: `revert`
-  #import "@preview/cetz:0.5.2": canvas, draw
+  #import "@preview/cetz:0.5.3": canvas, draw
   #motion(
     s => [
       #tag(s, "d", [A Normal Circle.])

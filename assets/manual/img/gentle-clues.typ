@@ -2,7 +2,7 @@
 #set page(paper: "presentation-16-9")
 #set text(size: 40pt)
 // start-example 
-#import "@preview/gentle-clues:1.3.1": info
+#import "@preview/gentle-clues:1.3.3": info
 #slide[
   = History of English 
 

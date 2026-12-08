@@ -62,3 +62,16 @@
     #pause
   - Third Point
 ]
+
+#slide[
+  = Containers
+  #pause  
+  #columns(2)[
+    Hello  #pause 
+    It's Me 
+    #colbreak()
+    This is another 
+  ]
+  #meanwhile
+  #line(length: 100%)
+]
