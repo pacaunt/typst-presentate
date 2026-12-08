@@ -171,7 +171,7 @@ For example, Integration with [CeTZ](https://typst.app/universe/package/cetz) an
 
 ```typst
 #import "@preview/cetz:0.5.3": canvas, draw
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
 
 
 #slide[
