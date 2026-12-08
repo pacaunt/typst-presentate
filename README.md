@@ -258,7 +258,8 @@ You can use the `render` function to create a workspace, and import the `animati
   = Fletcher integration
   #render(s => ({
     import animation: *
-    diagram($
+    let edge = edge.with(in-math: true)
+    diagram(spacing: 3em, $
         pause(#s, A edge(->)) #s.push(auto)
           & pause(#s, B edge(->)) #s.push(auto)
             pause(#s, edge(->, "d") & C) \
