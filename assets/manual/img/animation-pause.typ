@@ -2,7 +2,7 @@
 #set page(paper: "presentation-16-9")
 #set text(size: 40pt)
 // start-example
-#import "@preview/fletcher:0.5.8": diagram, edge 
+#import "@preview/fletcher:0.6.0": diagram, edge 
 
 #slide[
   = Fletcher Diagram 

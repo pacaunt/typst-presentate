@@ -34,10 +34,9 @@
   (v, "amount"),
   // Math functions
   (math.attach, "base"),
-  ($a$.body.func(), "text"),
   (math.frac, "num", "denom"),
   (math.accent, "base", "accent"),
-  (math.binom, "upper", "lower"),
+  (math.binom, "upper", "..lower"),
   (math.class, "class", "body"),
   (math.mat, "..rows"),
   (math.primes, "count"),
@@ -69,6 +68,12 @@
   v,
 )
 
+#let content-bypass = (
+  (figure.caption, it => it.body),
+)
+
+#let content-bypass-funcs = content-bypass.map(f => f.first())
+
 #let referenceables = (figure, heading, math.equation)
 
 #let containers = (
@@ -76,6 +81,12 @@
   styled,
   grid.cell,
   table.cell,
+  table.header,
+  table.hline,
+  table.vline, 
+  grid.header, 
+  grid.hline, 
+  grid.vline,
 )
 
 #let empty-content = ([], [ ], parbreak(), linebreak(), pagebreak(), colbreak())
@@ -277,6 +288,7 @@
     item-counter: 0,
     item-lead-parbreak: false,
     item-follow-parbreak: false,
+    item-tight: false,
     hider: auto,
   ),
 ) = {
@@ -568,6 +580,11 @@
   if body.func() in content-no-parse and not body.has("label") {
     let no-parse() = body
     return (states, element(no-parse))
+  }
+  // Handling internal elements
+  if body.func() in content-bypass-funcs {
+    let (_, modifier) = content-bypass.find(f => f.first() == body.func())
+    body = modifier(body)
   }
 
   let func = body.func()

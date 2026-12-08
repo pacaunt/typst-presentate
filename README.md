@@ -173,6 +173,7 @@ For example, Integration with [CeTZ](https://typst.app/universe/package/cetz) an
 #import "@preview/cetz:0.5.3": canvas, draw
 #import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
 
+
 #slide[
   = CeTZ integration using `interface`
 
@@ -190,9 +191,9 @@ For example, Integration with [CeTZ](https://typst.app/universe/package/cetz) an
 
 #slide[
   = Fletcher integration
-
-  #let diagram = interface(diagram, hider: fletcher.hide)
-  #let f-uncover = uncover.with(hider: fletcher.hide)
+  // The latest version of Fletcher uses CeTZ's `hide` function.
+  #let diagram = interface(diagram, hider: draw.hide, inner: "array")
+  #let f-uncover = uncover.with(hider: draw.hide, mode: "array")
   #diagram(
     node((0, 0), [First Node], name: <1>),
     pause,
@@ -236,7 +237,7 @@ You can use the `render` function to create a workspace, and import the `animati
 
 ```typst
 #import "@preview/cetz:0.5.3": canvas, draw
-#import "@preview/fletcher:0.5.8": diagram, edge, node
+#import "@preview/fletcher:0.6.0": diagram, edge, node
 
 #slide[
   = CeTZ integration
@@ -356,6 +357,9 @@ For detailed information on customization (colors, spacing, behavior), please re
 ## Versions
 ### 0.3.2 
 - Fix `sqrt(x)` displaying as 2 in the index. 
+- Fix `binom()` incorrect display. 
+- Fix `hline()` in `table` and `grid` falsely hidden by `#pause`.
+- Fix `figure.caption` unreachable bug.
 ### 0.3.1 
 - Bug fixes (parsing `layout` function, stray "2" in `sqrt` math parsing, and item groupping)
 - Added `handout-only` and `slides-only` functions for only showing contents in the specified modes.

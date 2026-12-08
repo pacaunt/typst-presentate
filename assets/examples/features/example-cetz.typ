@@ -1,7 +1,7 @@
 #import "../../../src/export.typ": *
 
 #import "@preview/cetz:0.5.3": canvas, draw
-#import "@preview/fletcher:0.5.8": diagram, edge, node
+#import "@preview/fletcher:0.6.0": diagram, edge, node
 
 #set page(paper: "presentation-16-9")
 #set text(size: 25pt)

@@ -1,4 +1,4 @@
-#import "@preview/zebraw:0.6.1": zebraw
+#import "@preview/zebraw:0.6.3": zebraw
 #import "@preview/oxifmt:1.0.0": strfmt
 #import "@preview/tidy:0.4.3"
 

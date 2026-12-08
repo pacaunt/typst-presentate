@@ -158,7 +158,7 @@
 
 = CeTZ Test
 
-#import "@preview/cetz:0.5.2": canvas, draw
+#import "@preview/cetz:0.5.3": canvas, draw
 
 #let join-canvas(..args) = canvas(args.pos().sum(), ..args.named())
 
@@ -250,7 +250,7 @@
 
 = Fletcher Test
 
-#import "@preview/fletcher:0.5.8" as fletcher: diagram, edge, node
+#import "@preview/fletcher:0.6.0" as fletcher: diagram, edge, node
 #let my-diagram = interface(diagram, inner: "content", hider: fletcher.hide)
 
 #{ base-states.subslide = 4 }

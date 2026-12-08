@@ -33,5 +33,45 @@
 #repr($sqrt(x)$.body)
 #pagebreak()
 #slide[
-  $ sqrt(x pause x) root(3, x) $
+  #repr($binom(n, k, p, n)$)
+  $ sqrt(x pause x) root(3, x) binom(n, k) $
+]
+
+
+#slide[
+  = Jump Test
+  #let jump = jump.with(hider: text.with(fill: gray))
+  #jump(none) // To tell Presentate to use the set hider
+  First #pause
+  Second
+]
+
+#slide[
+  = Change `hider` on the fly
+
+  // Approach I: use `#jump()`
+  #let grayed-mode = jump(none, hider: text.with(fill: gray.transparentize(50%)))
+  // Approach II: use internal state changer
+  #let grayed-mode = store.updater(s => {
+    s.at(0).pause-state.hider = text.with(fill: gray.transparentize(50%))
+    s
+  })
+
+  - First Point #pause
+  - Second Point #grayed-mode // After this, it becomes gray.
+    #pause
+  - Third Point
+]
+
+#slide[
+  = Containers
+  #pause  
+  #columns(2)[
+    Hello  #pause 
+    It's Me 
+    #colbreak()
+    This is another 
+  ]
+  #meanwhile
+  #line(length: 100%)
 ]
