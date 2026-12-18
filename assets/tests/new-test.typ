@@ -75,3 +75,21 @@
   #meanwhile
   #line(length: 100%)
 ]
+
+#slide[
+  = Fletcher Math Diagram 
+  #set align(center + horizon)
+  #import "@preview/fletcher:0.6.0": diagram, edge
+
+  #let m-edge = edge.with(in-math: true)
+  #let diagram = interface(diagram, inner: "content", hider: it => none)
+
+  #diagram(
+    spacing: 3em, 
+    $
+      A #m-edge("->") & #pause  B #m-edge("->") 
+      & C \ #pause 
+      & #m-edge("u", "<-") D
+    $
+  )
+]
