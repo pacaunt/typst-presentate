@@ -65,19 +65,19 @@
 
 #slide[
   = Containers
-  #pause  
+  #pause
   #columns(2)[
-    Hello  #pause 
-    It's Me 
+    Hello  #pause
+    It's Me
     #colbreak()
-    This is another 
+    This is another
   ]
   #meanwhile
   #line(length: 100%)
 ]
 
 #slide[
-  = Fletcher Math Diagram 
+  = Fletcher Math Diagram
   #set align(center + horizon)
   #import "@preview/fletcher:0.6.0": diagram, edge
 
@@ -85,11 +85,53 @@
   #let diagram = interface(diagram, inner: "content", hider: it => none)
 
   #diagram(
-    spacing: 3em, 
+    spacing: 3em,
     $
-      A #m-edge("->") & #pause  B #m-edge("->") 
-      & C \ #pause 
-      & #m-edge("u", "<-") D
-    $
+      A #m-edge("->") & #pause B #m-edge("->") & C \
+               #pause & #m-edge("u", "<-") D
+    $,
   )
+]
+
+#slide[
+  = Flexigrid Arguments
+  #import "@preview/cetz:0.5.3"
+  #import "@preview/fletcher:0.6.0": edge, flexigrid, node
+
+  #let canvas = interface(cetz.canvas, hider: cetz.draw.hide.with(bounds: true))
+
+  #let flexigrid = bridge(flexigrid)
+  #let doll((x, y)) = (x, y) 
+  #let doll = bridge(doll)
+
+  #let c = [#canvas({
+    (pause,)
+    flexigrid(
+      spacing: (3em, 1em),
+      {
+        node((0, 0), [A])
+        (pause,)
+        edge("->")
+        node((1, 0), [B])
+        (pause,)
+        edge("->")
+        node((1, 1), [Down])
+      },
+    )
+  })]
+
+  #c
+
+  // #element.make-tree(c, states: store.default-states).last()
+]
+
+
+#slide[
+  #let cnt = [
+    #jump(<c>) F 
+    #meanwhile
+    A #pause B #marker(<c>)
+  ]
+  #cnt
+  // #element.make-tree(cnt, states: store.default-states)
 ]

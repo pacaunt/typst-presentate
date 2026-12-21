@@ -83,10 +83,12 @@
   table.cell,
   table.header,
   table.hline,
-  table.vline, 
-  grid.header, 
-  grid.hline, 
+  table.vline,
+  table.footer,
+  grid.header,
+  grid.hline,
   grid.vline,
+  grid.footer,
 )
 
 #let empty-content = ([], [ ], parbreak(), linebreak(), pagebreak(), colbreak())
@@ -122,6 +124,11 @@
   positionals: positionals,
   fields: fields,
   ..others,
+)
+// For bypassing the parsing
+#let verbatim(value) = object(
+  "verbatim",
+  value: value,
 )
 
 #let join(children, ..props) = element(
@@ -232,6 +239,17 @@
   template: collect,
   ..props,
 )
+
+/// Ignoring the content, preventing it from being inspected by presentate.
+/// -> content | array
+#let ignore(
+  /// The value
+  /// -> any
+  value,
+  /// Mode wrapper for joining with the surrounding elements.
+  /// -> "array" | "content"
+  mode: "content",
+) = mode-wrapper(mode, verbatim(value))
 
 // Assume that every content can be deconstructed to a dictionary containing 1)
 // its element function, 2) its reconstructed fields dictionary. The field
@@ -508,6 +526,10 @@
   ),
 ) = {
   let make-tree = make-tree.with(scope: scope)
+  // unwrap the data if it is embedded as a metadata.
+  let unwrapable(body) = type-of(body) == content and body.func() == metadata and is-object(body.value)
+
+  if type-of(body) == "verbatim" { return (states, body.value) }
 
   if type-of(body) == "state-updater" {
     states = (body.func)(states)
@@ -522,6 +544,9 @@
   if type-of(body) == "element" {
     // change the mode according to the element. Important for `interface`.
     if body.at("mode", default: auto) != auto { scope.mode = body.mode }
+    // for checking if this field is a positional field.
+    let is-positional(k) = k in body.positionals or { ".." + k } in body.positionals
+
     for (k, v) in body.fields.pairs() {
       let new-value
       // this array is NOT a semantic array, it is just a container.
@@ -532,7 +557,11 @@
           new-value.push(sub-tree)
         }
       } else {
-        (states, new-value) = make-tree(v, states: states, scope: scope)
+        if scope.mode == "array" and not is-positional(k) and not unwrapable(v) {
+          new-value = v
+        } else {
+          (states, new-value) = make-tree(v, states: states, scope: scope)
+        }
       }
       // set the new, parsed value to the fields.
       body.fields.at(k) = new-value
@@ -547,9 +576,7 @@
     let new-tree = ()
     for sub-tree in body {
       // unwrap double concealed element, such as (pause,)
-      if type-of(sub-tree) == content and sub-tree.func() == metadata and is-object(sub-tree.value) {
-        sub-tree = sub-tree.value
-      }
+      if unwrapable(sub-tree) { sub-tree = sub-tree.value }
       // protect the inner element
       if scope.mode == "array" and not is-object(sub-tree) {
         let make-array(it) = (it,)
